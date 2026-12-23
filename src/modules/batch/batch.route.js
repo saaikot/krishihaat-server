@@ -1,9 +1,14 @@
 import { Router } from 'express';
 import * as c from './batch.controller.js';
+import * as o from './batch.owner.js';
 import { verifyToken, verifyOperator, verifiedOnly } from '../../middlewares/auth.js';
 const r = Router(), op = [verifyToken, verifyOperator];
 r.get('/', c.list);
+r.get('/mine', op, o.mine);
 r.get('/:id', c.get);
+r.get('/:id/orders', op, o.orders);
+r.patch('/:id', op, verifiedOnly, o.update);
+r.delete('/:id', op, o.remove);
 r.post('/', op, verifiedOnly, c.create);
 r.patch('/:id/status', op, verifiedOnly, c.status);
 export default r;
