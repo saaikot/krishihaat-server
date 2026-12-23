@@ -1,1 +1,1 @@
-{"name":"krishihaat-server","type":"module","scripts":{"start":"node src/server.js","dev":"node --watch src/server.js"}}
+{"name":"krishihaat-server","type":"module","scripts":{"start":"node src/server.js","dev":"node --watch src/server.js"},"dependencies":{"@google/genai":"^3.12.0","cors":"^2.8.6","dotenv":"^18.0.10","express":"^5.3.0","jose":"^6.3.1","mongoose":"^9.13.6"}}
