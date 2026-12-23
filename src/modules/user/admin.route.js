@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import * as c from './user.controller.js';
+import Batch from '../batch/batch.model.js';
+import Payment from '../payment/payment.model.js';
+import { adminStats } from '../stats/stats.service.js';
+import { verifyToken, verifyAdmin } from '../../middlewares/auth.js';
+const r = Router();
+r.use(verifyToken, verifyAdmin);
+r.get('/users', c.list);
+r.patch('/users/:id/verify', c.verify);
+r.get('/batches', async (req, res) => res.json(await Batch.find(req.query.status ? { status: String(req.query.status) } : {}).sort('-createdAt')));
+r.get('/payments', async (req, res) => res.json(await Payment.find(req.query.status ? { status: String(req.query.status) } : {}).sort('-createdAt')));
+r.get('/stats', async (req, res) => res.json(await adminStats()));
+export default r;
